@@ -1,0 +1,24 @@
+{
+  "name": "plugin-submission-engineer",
+  "displayName": "Plugin Submission Engineer",
+  "version": "1.0.0",
+  "description": "Plan a Claude directory listing, review a plugin before submission, compare an update with the published files, or investigate a refusal and decide what to fix.",
+  "author": {
+    "name": "Steven Smith"
+  },
+  "homepage": "https://github.com/stevensmith-design/plugin-submission-engineer",
+  "repository": "https://github.com/stevensmith-design/plugin-submission-engineer",
+  "license": "MIT",
+  "keywords": [
+    "plugin-submission",
+    "plugin-directory",
+    "submission",
+    "preflight",
+    "publishing",
+    "review",
+    "troubleshooting"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/stevensmith-design/plugin-submission-engineer/blob/main/plugin/README.md",
+  "supportUrl": "https://github.com/stevensmith-design/plugin-submission-engineer/issues"
+}

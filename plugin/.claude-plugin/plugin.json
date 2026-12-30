@@ -19,6 +19,6 @@
     "troubleshooting"
   ],
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://github.com/stevensmith-design/plugin-submission-engineer/blob/main/README.md",
+  "documentationUrl": "https://github.com/stevensmith-design/plugin-submission-engineer/blob/main/plugin/README.md",
   "supportUrl": "https://github.com/stevensmith-design/plugin-submission-engineer/issues"
 }

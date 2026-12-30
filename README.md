@@ -1,26 +1,22 @@
 # Plugin Submission Engineer
 
-Prepare a public Claude plugin listing or work out why a submission failed. This independent guide helps you match a portal message to the files that were actually reviewed. It separates published requirements from observations made during real submissions.
+Plan a Claude plugin directory submission, check a proposed update against the live version, or investigate a refusal. This independent project combines a manual guide with an optional local checker for developers.
 
-## Try it
+## Choose an edition
 
-- “I want to publish a new skill for product teams. What should I plan before I write it?”
-- “Review this existing skill folder for a first submission. Tell me what is missing and what you could verify.”
-- “Compare these two plugin folders. The first is live and the second is my proposed update. Which changes need attention?”
-- “My update was refused even though the named files are unchanged. Here is the decision. Investigate it without editing anything.”
+- **[Marketplace edition](plugin/README.md)** — written guidance for Claude. Each review reports which files were inspected, which checks were completed and what remains unverified. The submitted folder is [plugin/](plugin/).
+- **[Developer edition](src/plugin-directory-submission/SKILL.md)** — the same guidance with a Node.js checker, a Markdown parser and regression tests. See the [local checker instructions](src/plugin-directory-submission/references/preflight-script.md) for setup and limitations.
 
-## What you get
+Try asking “What should I plan before writing a skill for the public directory?” or “Here are the published and proposed folders. Which changes could affect review?”
 
-Every review includes a coverage report before the verdict. It shows how many files Claude inspected, which checks it completed, what it found and what remains unverified. For updates, it also reports coverage of unchanged files. A sample is labelled as a partial review.
+## What to expect
 
-With your permission Claude can suggest or apply corrections using the tools you have made available. You control repository changes, publication and appeals. This guide cannot predict approval or act for Anthropic.
+The guide distinguishes published requirements, observed cases and hypotheses. It helps identify evidence and suggests a next step. You control changes, appeals and publication. Local results cannot establish what the directory will decide.
 
-## Access and privacy
+The checker reads local files and reports findings. It makes no network requests. Setting up its dependencies may contact the package registry. The marketplace edition contains no executable checker. When using Claude, share only appropriate files and redact private data before reporting a problem.
 
-This edition contains written guidance only. It has no executable checker, background process, account connection or separate data store. Claude uses material you choose to share and may consult public Anthropic documentation with available browsing tools. The skill instructs Claude to keep private content out of searches. Do not share secrets or private customer data. Your Claude workspace and enabled tools have their own data policies.
+## Development
 
-## Troubleshooting and support
+Edit the sources and rebuild the committed marketplace folder. See [Maintaining the plugin](MAINTENANCE.md) for file locations, tests and the release process. Please keep sensitive information out of [issue reports](https://github.com/stevensmith-design/plugin-submission-engineer/issues).
 
-If files are unavailable, provide the exact finding and relevant redacted excerpts. For an update, identify which files are currently published. Without those files the comparison remains unverified. For issues with this guide, open an issue at https://github.com/stevensmith-design/plugin-submission-engineer/issues and leave out private details. For decisions about your submission, use the help option in the developer portal.
-
-Published by Steven Smith under the MIT license. Not affiliated with or endorsed by Anthropic.
+MIT license · Steven Smith · Independent of Anthropic.

@@ -1,0 +1,11 @@
+{
+  "name": "directory-preflight-local",
+  "version": "2.0.0",
+  "private": true,
+  "dependencies": {
+    "markdown-it": "14.4.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
