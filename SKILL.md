@@ -1,6 +1,6 @@
 ---
 name: plugin-directory-submission
-description: Guide public Claude plugin directory submissions. Use when planning a new skill for the marketplace, packaging an existing skill or plugin for Anthropic's directory, checking a release against the published version, diagnosing a validation error, policy hold or refusal, or investigating a stale listing. Skip general skill writing and private marketplace setup.
+description: Guide submissions to the public plugin directory for Claude. Use when planning a new skill for the marketplace, packaging an existing skill or plugin for Anthropic's directory, checking a release against the published version, diagnosing a validation error, policy hold or refusal, or investigating a stale listing. Skip general skill writing and private marketplace setup.
 ---
 
 # Plugin directory submission

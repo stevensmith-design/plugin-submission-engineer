@@ -24,6 +24,12 @@ These observations describe particular submissions. The current directory rules 
 
 **Unresolved.** These changes shipped together. No single edit is proven necessary or sufficient. This case cannot establish whether relative links alone are accepted or rejected.
 
+## Plugin Submission Engineer
+
+**Observed.** The directory flagged setup wording in a first submission. The portal named the readme and the main skill without identifying a line. The local checker had missed both. In the candidate we examined, line 3 of each used the same two words in ordinary prose. They also begin a command. The other text files lacked that phrase.
+
+**Inferred.** The command prefix is a plausible match. **Unresolved.** The portal did not identify the exact trigger. Check the phrase as described in the worksheet and record the outcome of any retry. Keep this separate from evidence of actual execution.
+
 ## Earlier submissions
 
 - **Observed.** A design edition with an asset was refused even after renaming it. An edition without the asset passed that stage. A separate image-focused plugin kept its asset. **Advice.** Check placement, contents, references and listing preferences before deciding. Whether a missing logo can be added later depends on the current process.

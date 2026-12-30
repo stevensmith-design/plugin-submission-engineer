@@ -11,11 +11,14 @@ const manifest = '.claude-plugin/plugin.json'
 const textTypes = /\.(md|markdown|txt|json|ya?ml|html?|css|js|mjs|ts|py|sh|svg|csv|toml|xml|ini|conf|lock|jsonl)$/i
 const image = /\.(png|jpe?g|gif|webp|ico)$/i
 const maxBytes = 5*1024*1024
+// Local review priorities, not an implementation of the portal's private rules.
+const textRisks = new Set(['execution','policy-example','link-syntax'])
 const policy = [
-  ['execution', /\b(?:run\s+(?:\.\/)?scripts\/|(?:node|python3?|bash|sh|deno)\s+[\w./-]+\.(?:[cm]?js|ts|py|sh)|uv\s+run|(?:npm|pnpm|yarn|bun|pip3?|brew|cargo|uv|gem)\s+(?:install|add|i|exec|ci|x|run)|(?:curl|wget|npx|bunx|pipx|uvx)\s+|git\s+clone|playwright\s+install|plugin\s+(?:install|marketplace\s+add)|install\s+(?:the\s+)?[\w-]+\s+plugin|full mode|uses? (?:its|the kit's) scripts|when the shell can reach|registry\s*=|index-url)|--registry\b/i],
+  ['execution', /\b(?:run\s+(?:\.\/)?scripts\/|(?:node|python3?|bash|sh|deno)\s+[\w./-]+\.(?:[cm]?js|ts|py|sh)|uv\s+run|(?:npm|pnpm|yarn|bun|pip3?|brew|cargo|uv|gem)\s+(?:install|add|i|exec|ci|x|run)|(?:curl|wget|npx|bunx|pipx|uvx)\s+|git\s+clone|playwright\s+install|plugin\s+(?:install|marketplace\s+add)|install\s+(?:the\s+)?[\w-]+\s+plugin|registry\s*=|index-url)|--registry\b/i],
+  ['context-wording', /\b(?:install(?:s|ed|ing|ation)?|full mode|uses? (?:its|the kit's) scripts|when the shell can reach|sub-?agents?|fresh context|delegat(?:e|ed|es|ing)|fork(?:s|ed|ing)?|spawn(?:s|ed|ing)?)\b/i],
   ['remote-load', /<(?:link|script|img|iframe)\b[^>]*(?:href|src)\s*=\s*["']?https?:|@import\s+(?:url\()?\s*["']?https?:/i],
   ['embedded-image', /data:image\//i],
-  ['policy-example', /\b(?:npm|pnpm|yarn|npx|bunx?|pipx|uvx?|pip3?|brew|SessionStart|SessionEnd|PreToolUse|PostToolUse|UserPromptSubmit|PreCompact|SubagentStop|Notification hook|(?:CLAUDE|AGENTS)\.md|(?:sub-?agents?|fresh context|delegat(?:e|ed|es|ing)|fork(?:s|ed|ing)?|spawn(?:s|ed|ing)?))\b|\$[A-Z][A-Z0-9_]{2,}\b|\$\{user_config\.[\w.]+\}|\.mcp\.json\b|\bsettings(?:\.local)?\.json\b|\.env\b|\bcredentials?\.json\b|--(?:allowedTools|disallowedTools|dangerously[\w-]*|permission-mode|plugin-dir|mcp-config)\b|&#x?[a-fA-F0-9]+;|\b(?:window|document|location|navigator)\.[a-zA-Z]+/],
+  ['policy-example', /\b(?:npm|pnpm|yarn|npx|bunx?|pipx|uvx?|pip3?|brew|SessionStart|SessionEnd|PreToolUse|PostToolUse|UserPromptSubmit|PreCompact|SubagentStop|Notification hook|(?:CLAUDE|AGENTS)\.md)\b|\$[A-Z][A-Z0-9_]{2,}\b|\$\{user_config\.[\w.]+\}|\.mcp\.json\b|\bsettings(?:\.local)?\.json\b|\.env\b|\bcredentials?\.json\b|--(?:allowedTools|disallowedTools|dangerously[\w-]*|permission-mode|plugin-dir|mcp-config)\b|&#x?[a-fA-F0-9]+;|\b(?:window|document|location|navigator)\.[a-zA-Z]+/],
   ['link-syntax', /<a\s[^>]*href\s*=|<https?:\/\/[^>]+>|\]\[[^\]]*\]|^\s*\[[^\]]+\]:\s*\S|\]\([^)\n]*\s+[^)\n]+\)/i],
   ['personal-path', /\/(?:Users|home)\/[^/\s]+|[a-z]:\\Users\\/i],
 ]
@@ -150,8 +153,14 @@ function inspect(dir) {
     }
     if (icon && r!==manifest && s.toLowerCase().includes(icon.toLowerCase())) report('review','icon-reference',r)
     if (icon && r!==manifest && /\b(?:icon|image|svg|png)s?\b/i.test(s)) report('note','image-vocabulary',r,0,'Vocabulary alone does not establish a violation')
-    for(const [i,line] of s.split(/\r?\n/).entries()) {
-      for (const [id,re] of policy) if(re.test(line)) report('review',id,r,i+1)
+    // A title or description can resemble the start of a CLI command.
+    // Check raw text, including wrapped prose, and report the starting line.
+    const lines=s.split(/\r\n?|\n/)
+    for(const [i,line] of lines.entries()) {
+      if (/\bclaude\s+plugin\b/i.test(line) ||
+          (/\bclaude\s*$/i.test(line) && /^\s*plugin\b/i.test(lines[i+1]??'')))
+        report('risk','command-prefix',r,i+1,'Possible CLI prefix (Claude plugin) in text. Check intent and preserve required disclosures. Portal trigger unconfirmed.')
+      for (const [id,re] of policy) if(re.test(line)) report(textRisks.has(id)?'risk':'review',id,r,i+1)
       if (!/\.(?:md|txt|markdown)$/i.test(r) && /^\s*(?:\x60{3,}|~{3,})/.test(line)) report('review','fence-like',r,i+1)
     }
     records.push(...addresses(r,s))

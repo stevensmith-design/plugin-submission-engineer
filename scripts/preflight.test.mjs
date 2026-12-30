@@ -127,3 +127,41 @@ test('a baseline containing a link is never treated as complete',t=>{
   fs.symlinkSync(path.join(a.dir,'README.md'),path.join(b.dir,'alias.md'))
   assert.equal(a.run({live:b.dir}).exitCode,2)
 })
+
+test('first listing flags both prose occurrences and clears the revised wording',t=>{
+  const p=fixture(t)
+  p.write('README.md','# Plugin Submission Engineer\n\nPrepare a public Claude plugin listing or work out why a submission failed. '+prose)
+  p.write(main,'---\nname: sample\ndescription: Guide public Claude plugin directory submissions.\n---')
+  const before=p.run()
+  assert.equal(before.exitCode,3)
+  assert.deepEqual(matches(before,'command-prefix').map(f=>[f.file,f.line]),[['README.md',3],[main,3]])
+  p.write('README.md','# Plugin Submission Engineer\n\nPrepare a listing for Claude’s public plugin directory or work out why a submission failed. '+prose)
+  p.write(main,'---\nname: sample\ndescription: Guide submissions to the public plugin directory for Claude.\n---')
+  assert.equal(p.run().exitCode,0)
+})
+test('command wording includes manifest values, wrapped prose and unchanged references',t=>{
+  const a=fixture(t),b=fixture(t)
+  const ref='skills/sample/references/guide.md'
+  for(const p of [a,b]) {
+    p.write(ref,'Overview\r\nCLAUDE  \r\n  Plugin directory')
+    p.write(manifest,{...meta,description:'claude  plugin overview'})
+  }
+  const r=b.run({live:a.dir})
+  assert.deepEqual(matches(r,'command-prefix').map(f=>[f.file,f.line]),[[manifest,1],[ref,2]])
+  assert.equal(r.exitCode,3)
+  b.write(manifest,meta)
+  b.write(ref,'Claude plugins, a plugin for Claude, the .claude-plugin folder and a nonClaude plugin.')
+  assert.equal(b.run().exitCode,0)
+})
+test('explicit policy examples warrant a decision, even in listing prose',t=>{
+  const p=fixture(t)
+  for(const example of ['npm','git clone project','SessionStart','CLAUDE.md','--allowedTools','$TOKEN','.mcp.json','&#39;','window.top','[help](a b)']) {
+    p.write('README.md',prose+example)
+    assert.equal(p.run().exitCode,3,example)
+  }
+  p.write('README.md',prose+'https://example.org/help')
+  assert.equal(p.run().exitCode,0)
+  p.write(main,'No install required.')
+  assert.equal(matches(p.run(),'context-wording').length,1)
+  assert.equal(p.run().exitCode,0)
+})

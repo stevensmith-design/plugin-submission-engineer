@@ -1,6 +1,6 @@
 # Plugin Submission Engineer
 
-Prepare a public Claude plugin listing or work out why a submission failed. This independent guide helps you match a portal message to the files that were actually reviewed. It separates published requirements from observations made during real submissions.
+Prepare a listing for Claude’s public plugin directory or work out why a submission failed. This independent guide helps you match a portal message to the files that were actually reviewed. It separates published requirements from observations made during real submissions.
 
 ## Try it
 

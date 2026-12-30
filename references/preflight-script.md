@@ -19,7 +19,7 @@ Confirm the identity of the baseline against the portal. The checker verifies fo
 | --- | --- |
 | 1 | Local blocker such as invalid JSON, missing license, missing or short README, unsafe entry or invalid listing link. Verify severity against current requirements. |
 | 2 | Incomplete run, unreadable input or missing update baseline. |
-| 3 | Local risk requiring a decision, such as code blocks or new address candidates. This is not a portal verdict. |
+| 3 | Local risk requiring a decision, such as command wording, code blocks or new address candidates. This is not a portal verdict. |
 | 0 | No local blocker, incomplete check or flagged regression. Review the remaining advisories and manual items. |
 
 When several levels occur, the first applicable row wins. A review item warrants inspection. A note provides context. Output uses relative filenames and line numbers, or zero for file-level and decoded manifest findings. Check individual findings even with exit 0.
@@ -30,6 +30,7 @@ When several levels occur, the first applicable row wins. A review item warrants
 
 - File inventory and sizes, selected portability and component path checks, symlinks, common system debris and large-file pointers, readable text and estimated prose word count, manifest object, common name restrictions, metadata presence, HTTPS listing fields, license presence and image header checks.
 - Markdown and text parsing for fenced and indented blocks, including list and quote nesting. Other text gets pattern checks. Some local link checks, common execution wording, policy examples, embedded images, personal paths, remote loads, dependency references and asset hints are heuristics.
+- A case-insensitive check for the words `Claude plugin` together, including across a line break, reports `command-prefix` once per matching start line. The portal labelled two files “install” in the first submission. Both contained this phrase in ordinary prose and neither contained the category word. This is an inferred review flag, not proof of a command or of the portal's matching rule. Execution patterns, policy examples and unusual link syntax now also raise local risks. Broad contextual language remains advisory. Check the actual behaviour even if the wording is incidental.
 - Update mode compares supplied contents across files and within files, including listing text and individual manifest fields. It reports new web destinations, changed literal forms or locations, relative targets, dotted paths and at-sign strings. Asset contents and simple three-part versions are compared. URL boundary detection is approximate. Repeated identical occurrences in a file are collapsed. Read the raw diff for removals, escaped or multiline content, alternate formats and intended changes.
 
 **Claude Code, on trusted packages**
