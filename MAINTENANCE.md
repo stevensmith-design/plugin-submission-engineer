@@ -4,9 +4,9 @@ Use this repository for development and releases. Everything committed is public
 
 | What to change | Maintained source |
 | --- | --- |
-| Workflow, triggers and developer-only instructions | `src/plugin-directory-submission/SKILL.md` |
-| Shared cases, preflight and investigation | `src/plugin-directory-submission/references/` |
-| Local checker, tests and dependency lock | `src/plugin-directory-submission/scripts/` |
+| Workflow, triggers and developer-only instructions | `SKILL.md` |
+| Shared cases, preflight and investigation | `references/` |
+| Local checker, tests and dependency lock | `scripts/` |
 | Directory listing, icon, manifest and mandatory coverage report | `tools/listing/` |
 | License for both editions | `LICENSE` |
 | Build and file lists | `tools/build.py` |
@@ -18,11 +18,11 @@ The directory submission contains only `plugin/`. Commit this generated folder a
 From the repository root, with Python 3.10 or newer and Node.js 20 or newer, run the following commands. Review any new dependency before provisioning it.
 
 ```sh
-npm ci --prefix src/plugin-directory-submission/scripts --ignore-scripts
-node --test src/plugin-directory-submission/scripts/preflight.test.mjs
+npm ci --prefix scripts --ignore-scripts
+node --test scripts/preflight.test.mjs
 python3 tools/build.py
 python3 tools/build.py --check
-node src/plugin-directory-submission/scripts/preflight.mjs ./plugin
+node scripts/preflight.mjs ./plugin
 claude plugin validate ./plugin --profile directory --strict --json
 ```
 
@@ -34,7 +34,7 @@ For updates, first check the portal for an existing appeal and confirm the exact
 BASE=$(mktemp -d)
 git archive "${LIVE_COMMIT:?Set the published commit}:plugin" | tar -x -C "$BASE"
 diff -ru "$BASE" plugin
-node src/plugin-directory-submission/scripts/preflight.mjs ./plugin --update --live "$BASE"
+node scripts/preflight.mjs ./plugin --update --live "$BASE"
 ```
 
 Review additions and removals. If the baseline came from another layout, export the exact submitted folder for that version. Do not claim the comparison passed when the baseline is unavailable. Test loading and representative outputs in the intended Claude applications. For a published update, raise the version in the listing manifest before rebuilding. Review the staged files and generated diff before pushing.
@@ -48,6 +48,8 @@ python3 tools/build.py --check --skill plugin-directory-submission.skill --expor
 ```
 
 ## Directory handoff
+
+Check the path before editing files. The submitted folder must contain `.claude-plugin/plugin.json` directly inside it. In this repository, use `plugin`. Leave the developer files at the repository root. If validation names `scripts/preflight.mjs` or reports a missing manifest or icon, compare the selected folder and commit with the files on GitHub. Validate the marketplace package again after correcting the selection. Investigate any finding that remains against its exact file.
 
 Use repository `stevensmith-design/plugin-submission-engineer`, branch `main` and path `plugin`. Verify that the portal validated the intended commit. A previously submitted root listing cannot be retargeted to a new folder. Check submission and appeal status before changing layout or publishing. Confirm the live version after review.
 

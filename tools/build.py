@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-SOURCE = ROOT / 'src' / 'plugin-directory-submission'
+SKILL_NAME = 'plugin-directory-submission'
 OUT = ROOT / 'plugin'
 LISTING = HERE / 'listing'
 SHARED = ['references/' + x + '.md' for x in ('field-notes', 'preflight-spec', 'rejection-investigation')]
@@ -27,7 +27,7 @@ def archive(files):
 
 
 def build():
-    files = {name: (SOURCE / name).read_bytes() for name in ['SKILL.md', *SHARED, *DEV]}
+    files = {name: (ROOT / name).read_bytes() for name in ['SKILL.md', *SHARED, *DEV]}
     source = files['SKILL.md'].decode()
     body, count = re.subn(r'<!-- developer-only -->\n.*?<!-- end-developer-only -->\n\n', '', source, flags=re.S)
     if count != 1 or 'developer-only' in body or 'preflight-script' in body:
@@ -45,7 +45,7 @@ def build():
         if manifest['icon'] != './.claude-plugin/icon.png':
             raise ValueError('Check listing artwork path')
         public['.claude-plugin/icon.png'] = (LISTING / 'icon.png').read_bytes()
-    prefix = 'skills/' + SOURCE.name + '/'
+    prefix = 'skills/' + SKILL_NAME + '/'
     public[prefix+'SKILL.md'] = body.encode()
     for key in SHARED:
         if key[:-3] not in body:
@@ -92,7 +92,7 @@ def main():
             f.write_bytes(data)
     if args.skill:
         with args.skill.open('xb') as target:
-            target.write(archive({SOURCE.name+'/'+k:v for k,v in files.items()}))
+            target.write(archive({SKILL_NAME+'/'+k:v for k,v in files.items()}))
     if args.export:
         with args.export.open('xb') as target:
             target.write(archive({name+'/'+p.relative_to(OUT).as_posix():v for p,v in result.items() if p.is_relative_to(OUT)}))
